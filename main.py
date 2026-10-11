@@ -1,5 +1,6 @@
 import tkinter as tk
 from tkinter import ttk, messagebox
+from logger import format_log
 from geocoding import (
     OsmGeocoder,
     PhotonGeocoder,
@@ -95,8 +96,9 @@ class GeocodingApp:
 
         self.txt_log.config(state="normal")
         self.txt_log.delete("1.0", tk.END)
+        self.txt_log.insert(tk.END, format_log(f"Поиск адреса: {address}") + "\n")
         for log in logs:
-            self.txt_log.insert(tk.END, log + "\n")
+            self.txt_log.insert(tk.END, format_log(log) + "\n")
         self.txt_log.config(state="disabled")
 
         if coords:
