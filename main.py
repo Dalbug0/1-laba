@@ -1,5 +1,6 @@
 import tkinter as tk
 from tkinter import ttk, messagebox
+from coordinate_format import format_coordinates
 from logger import format_log
 from geocoding import (
     OsmGeocoder,
@@ -102,7 +103,9 @@ class GeocodingApp:
         self.txt_log.config(state="disabled")
 
         if coords:
-            self.lbl_result.config(text=f"Координаты: {coords}")
+            self.lbl_result.config(
+                text="Координаты: " + format_coordinates(coords.latitude, coords.longitude)
+            )
             self.lbl_provider.config(text=f"Успешный сервис: {provider}")
         else:
             self.lbl_result.config(text="Координаты: Не найдены")
