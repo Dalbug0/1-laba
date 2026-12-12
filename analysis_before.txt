@@ -1,0 +1,215 @@
+=== PYLINT ===
+C:\Users\main\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\pylint\__init__.py:34: ReporterWarning: Both NO_COLOR and FORCE_COLOR are set! (disabling colors)
+  PylintRun(argv or sys.argv[1:])
+************* Module geocoding
+geocoding.py:26:0: C0301: Line too long (107/100) (line-too-long)
+geocoding.py:88:0: C0301: Line too long (128/100) (line-too-long)
+geocoding.py:108:0: C0301: Line too long (121/100) (line-too-long)
+geocoding.py:125:0: C0301: Line too long (102/100) (line-too-long)
+geocoding.py:137:0: C0304: Final newline missing (missing-final-newline)
+geocoding.py:1:0: C0114: Missing module docstring (missing-module-docstring)
+geocoding.py:8:0: C0115: Missing class docstring (missing-class-docstring)
+geocoding.py:8:0: R0903: Too few public methods (1/2) (too-few-public-methods)
+geocoding.py:17:0: C0115: Missing class docstring (missing-class-docstring)
+geocoding.py:19:4: C0116: Missing function or method docstring (missing-function-docstring)
+geocoding.py:17:0: R0903: Too few public methods (1/2) (too-few-public-methods)
+geocoding.py:23:0: C0115: Missing class docstring (missing-class-docstring)
+geocoding.py:32:15: W0718: Catching too general exception Exception (broad-exception-caught)
+geocoding.py:23:0: R0903: Too few public methods (1/2) (too-few-public-methods)
+geocoding.py:37:0: C0115: Missing class docstring (missing-class-docstring)
+geocoding.py:48:15: W0718: Catching too general exception Exception (broad-exception-caught)
+geocoding.py:37:0: R0903: Too few public methods (1/2) (too-few-public-methods)
+geocoding.py:53:0: C0115: Missing class docstring (missing-class-docstring)
+geocoding.py:75:15: W0718: Catching too general exception Exception (broad-exception-caught)
+geocoding.py:53:0: R0903: Too few public methods (1/2) (too-few-public-methods)
+geocoding.py:80:0: C0115: Missing class docstring (missing-class-docstring)
+geocoding.py:95:15: W0718: Catching too general exception Exception (broad-exception-caught)
+geocoding.py:80:0: R0903: Too few public methods (1/2) (too-few-public-methods)
+geocoding.py:100:0: C0115: Missing class docstring (missing-class-docstring)
+geocoding.py:116:15: W0718: Catching too general exception Exception (broad-exception-caught)
+geocoding.py:100:0: R0903: Too few public methods (1/2) (too-few-public-methods)
+geocoding.py:121:0: C0115: Missing class docstring (missing-class-docstring)
+geocoding.py:125:4: C0116: Missing function or method docstring (missing-function-docstring)
+geocoding.py:121:0: R0903: Too few public methods (1/2) (too-few-public-methods)
+************* Module main
+main.py:117:0: C0304: Final newline missing (missing-final-newline)
+main.py:1:0: C0114: Missing module docstring (missing-module-docstring)
+main.py:20:0: C0115: Missing class docstring (missing-class-docstring)
+main.py:21:23: W0621: Redefining name 'root' from outer scope (line 115) (redefined-outer-name)
+main.py:28:4: C0116: Missing function or method docstring (missing-function-docstring)
+main.py:71:4: C0116: Missing function or method docstring (missing-function-docstring)
+************* Module logger
+logger.py:1:0: C0114: Missing module docstring (missing-module-docstring)
+logger.py:4:0: C0116: Missing function or method docstring (missing-function-docstring)
+************* Module coordinate_format
+coordinate_format.py:1:0: C0114: Missing module docstring (missing-module-docstring)
+coordinate_format.py:1:0: C0116: Missing function or method docstring (missing-function-docstring)
+
+-----------------------------------------------------------------------------------------------------
+Your code has been rated at 7.86/10 (previous run: 7.86/10, +0.00) -- below fail-under threshold (10)
+
+
+=== FLAKE8 ===
+geocoding.py:26:101: E501 line too long (107 > 100 characters)
+geocoding.py:88:101: E501 line too long (128 > 100 characters)
+geocoding.py:108:101: E501 line too long (121 > 100 characters)
+geocoding.py:125:101: E501 line too long (102 > 100 characters)
+geocoding.py:137:32: W292 no newline at end of file
+main.py:114:1: E305 expected 2 blank lines after class or function definition, found 1
+main.py:117:20: W292 no newline at end of file
+
+=== MYPY ===
+main.py:85: note: By default the bodies of untyped functions are not checked, consider using --check-untyped-defs  [annotation-unchecked]
+Success: no issues found in 4 source files
+
+=== BANDIT ===
+[main]	INFO	profile include tests: None
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[main]	INFO	running on Python 3.13.14
+Run started:2026-12-12 15:20:19.872094+00:00
+
+Test results:
+>> Issue: [B310:blacklist] Audit url open for permitted schemes. Allowing use of file:/ or custom schemes is often unexpected.
+   Severity: Medium   Confidence: High
+   CWE: CWE-22 (https://cwe.mitre.org/data/definitions/22.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b310-urllib-urlopen
+   Location: .\geocoding.py:28:17
+27	            req = urllib.request.Request(url, headers={"User-Agent": "LabApp/1.0 Python"})
+28	            with urllib.request.urlopen(req, timeout=5) as response:
+29	                data = json.loads(response.read().decode())
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: .\geocoding.py:32:8
+31	                    return Coordinates(float(data[0]["lat"]), float(data[0]["lon"]))
+32	        except Exception:
+33	            pass
+34	        return None
+
+--------------------------------------------------
+>> Issue: [B310:blacklist] Audit url open for permitted schemes. Allowing use of file:/ or custom schemes is often unexpected.
+   Severity: Medium   Confidence: High
+   CWE: CWE-22 (https://cwe.mitre.org/data/definitions/22.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b310-urllib-urlopen
+   Location: .\geocoding.py:42:17
+41	            req = urllib.request.Request(url, headers={"User-Agent": "LabApp/1.0 Python"})
+42	            with urllib.request.urlopen(req, timeout=5) as response:
+43	                data = json.loads(response.read().decode())
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: .\geocoding.py:48:8
+47	                    return Coordinates(coords[1], coords[0])
+48	        except Exception:
+49	            pass
+50	        return None
+
+--------------------------------------------------
+>> Issue: [B310:blacklist] Audit url open for permitted schemes. Allowing use of file:/ or custom schemes is often unexpected.
+   Severity: Medium   Confidence: High
+   CWE: CWE-22 (https://cwe.mitre.org/data/definitions/22.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b310-urllib-urlopen
+   Location: .\geocoding.py:69:17
+68	            req = urllib.request.Request(url, headers={"User-Agent": "LabApp/1.0 Python"})
+69	            with urllib.request.urlopen(req, timeout=5) as response:
+70	                data = json.loads(response.read().decode())
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: .\geocoding.py:75:8
+74	                    return Coordinates(float(pos[1]), float(pos[0]))
+75	        except Exception:
+76	            pass
+77	        return None
+
+--------------------------------------------------
+>> Issue: [B310:blacklist] Audit url open for permitted schemes. Allowing use of file:/ or custom schemes is often unexpected.
+   Severity: Medium   Confidence: High
+   CWE: CWE-22 (https://cwe.mitre.org/data/definitions/22.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b310-urllib-urlopen
+   Location: .\geocoding.py:90:17
+89	            req = urllib.request.Request(url)
+90	            with urllib.request.urlopen(req, timeout=5) as response:
+91	                data = json.loads(response.read().decode())
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: .\geocoding.py:95:8
+94	                    return Coordinates(loc["lat"], loc["lng"])
+95	        except Exception:
+96	            pass
+97	        return None
+
+--------------------------------------------------
+>> Issue: [B310:blacklist] Audit url open for permitted schemes. Allowing use of file:/ or custom schemes is often unexpected.
+   Severity: Medium   Confidence: High
+   CWE: CWE-22 (https://cwe.mitre.org/data/definitions/22.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b310-urllib-urlopen
+   Location: .\geocoding.py:110:17
+109	            req = urllib.request.Request(url)
+110	            with urllib.request.urlopen(req, timeout=5) as response:
+111	                data = json.loads(response.read().decode())
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: .\geocoding.py:116:8
+115	                    return Coordinates(pos["lat"], pos["lng"])
+116	        except Exception:
+117	            pass
+118	        return None
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\test_coordinate_format.py:5:4
+4	def test_format_coordinates_keeps_six_digits():
+5	    assert format_coordinates(55.755323, 37.617882) == "55.755323, 37.617882"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: .\test_logger.py:8:4
+7	    line = format_log("запрос к сервису", datetime(2026, 10, 11, 12, 0, 0))
+8	    assert line == "2026-10-11 12:00:00 запрос к сервису"
+
+--------------------------------------------------
+
+Code scanned:
+	Total lines of code: 224
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 7
+		Medium: 5
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 12
+Files skipped (0):
+

@@ -1,1 +1,6 @@
 pytest
+loguru
+pylint
+flake8
+mypy
+bandit

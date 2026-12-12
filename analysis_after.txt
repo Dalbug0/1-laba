@@ -1,0 +1,51 @@
+=== PYLINT ===
+C:\Users\main\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\pylint\__init__.py:34: ReporterWarning: Both NO_COLOR and FORCE_COLOR are set! (disabling colors)
+  PylintRun(argv or sys.argv[1:])
+************* Module geocoding
+geocoding.py:15:0: R0903: Too few public methods (1/2) (too-few-public-methods)
+geocoding.py:33:0: R0903: Too few public methods (1/2) (too-few-public-methods)
+geocoding.py:76:0: R0903: Too few public methods (1/2) (too-few-public-methods)
+geocoding.py:101:0: R0903: Too few public methods (1/2) (too-few-public-methods)
+geocoding.py:128:0: R0903: Too few public methods (1/2) (too-few-public-methods)
+geocoding.py:169:0: R0903: Too few public methods (1/2) (too-few-public-methods)
+geocoding.py:209:0: R0903: Too few public methods (1/2) (too-few-public-methods)
+geocoding.py:250:0: R0903: Too few public methods (1/2) (too-few-public-methods)
+
+----------------------------------------------------------------------
+Your code has been rated at 9.70/10 -- below fail-under threshold (10)
+
+
+=== FLAKE8 ===
+
+=== MYPY ===
+Success: no issues found in 5 source files
+
+=== BANDIT ===
+[main]	INFO	profile include tests: None
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[main]	INFO	running on Python 3.13.14
+Run started:2026-12-12 15:21:52.335641+00:00
+
+Test results:
+	No issues identified.
+
+Code scanned:
+	Total lines of code: 437
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 1
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 2
+		Medium: 0
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 2
+Files skipped (0):
+

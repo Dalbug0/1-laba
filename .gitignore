@@ -4,3 +4,8 @@ venv/
 .idea/
 *.log
 .pytest_cache/
+logs/
+artifacts/
+bandit_report.json
+.mypy_cache/
+*.zip
